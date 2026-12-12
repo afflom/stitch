@@ -109,7 +109,7 @@
     },
     {
       "path": "app/src/Stitch/PrismId.lex.tex",
-      "sha256": "1d3d73a831097b3cc6897b94e191d38b52902496b18951e2c188055e0897f935"
+      "sha256": "77ff5f9c2766a3289221805733a82b64cb529565d98e83f55166ce7c7147abe3"
     },
     {
       "path": "docs/authenticated-signaling.md",
@@ -329,7 +329,7 @@
     },
     {
       "path": "tests/prism-id.test.js",
-      "sha256": "ade2eb4cfca393f21034c974a315c560e4bc7b2f87e4cafa9c37dc0280556aa9"
+      "sha256": "063b488a0646ac7dd04b7c260b97eaeca9534db87d23e1c126597c0ab0b3c61c"
     },
     {
       "path": "tests/product-experience.test.js",
@@ -470,7 +470,7 @@
         "tests/vm-administration.test.js"
       ],
       "declarations": 255,
-      "sha256": "4eb9b799086128e191af7c5dbe44da2d4ffd95938e61591cc43fb47a95dfc0fc"
+      "sha256": "5dab3ae0e6096423e07866d36b39ce6e934752ab013900779eb2b697a6dcfdcc"
     },
     {
       "module": "Product.Quality",

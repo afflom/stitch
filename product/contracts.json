@@ -1196,8 +1196,8 @@
       "origin": "Project-owned source checkout",
       "licenseStatus": "Project declares MIT; audit applies",
       "redistributionCleared": true,
-      "bytes": 1262320,
-      "sha256": "fae51244e2b96601978233863e86aee96f35ef5a15ad4af4d3e687a9d770fb11"
+      "bytes": 1264001,
+      "sha256": "dc6e0ef4781e8a12401e80fe28d89e7d14824429a1d40a5d40b7497545a4ac93"
     },
     {
       "declaration": "assetFile4",
@@ -1372,8 +1372,8 @@
       "origin": "Project-owned source checkout",
       "licenseStatus": "Project declares MIT; audit applies",
       "redistributionCleared": true,
-      "bytes": 99640,
-      "sha256": "9b32ec3e3d98e959887b2092f370d97b970eb75928b636faf96527e6d9b79a48"
+      "bytes": 100373,
+      "sha256": "339fb80ca81cdc9515c70e71ee8903dc0e8fe4694c868cfdc4a9f39426470c8e"
     },
     {
       "declaration": "assetProductExperience",
@@ -2478,7 +2478,7 @@
     },
     {
       "path": "app/src/Product/Security.lex.tex",
-      "sha256": "4eb9b799086128e191af7c5dbe44da2d4ffd95938e61591cc43fb47a95dfc0fc"
+      "sha256": "5dab3ae0e6096423e07866d36b39ce6e934752ab013900779eb2b697a6dcfdcc"
     },
     {
       "path": "app/src/Product/Users.lex.tex",
@@ -2538,7 +2538,7 @@
     },
     {
       "path": "app/src/Stitch/PrismId.lex.tex",
-      "sha256": "1d3d73a831097b3cc6897b94e191d38b52902496b18951e2c188055e0897f935"
+      "sha256": "77ff5f9c2766a3289221805733a82b64cb529565d98e83f55166ce7c7147abe3"
     },
     {
       "path": "app/src/Stitch/Recovery.lex.tex",
@@ -2846,7 +2846,7 @@
     },
     {
       "path": "docs/prism-id.md",
-      "sha256": "b37ca11b5124cd34cf38a5038c077b9ee6c77d5197caac1911e1a419df6af20b"
+      "sha256": "318b0218399b309f77b3915ec363eef5c42fbe682902c2f764cc2f9de2803427"
     },
     {
       "path": "docs/prism-model.md",
@@ -2918,7 +2918,7 @@
     },
     {
       "path": "product/facets.json",
-      "sha256": "f81960421693f2ae67368e5e182a7239096051c170a71cc499aa6a49c7ba963f"
+      "sha256": "e5d68609b849cd8a6c4ae6ef654d1262144a8a4eae247ad6764dd36f2bc133ec"
     },
     {
       "path": "product/source-attestation.json",
@@ -3146,7 +3146,7 @@
     },
     {
       "path": "tests/prism-id.test.js",
-      "sha256": "ade2eb4cfca393f21034c974a315c560e4bc7b2f87e4cafa9c37dc0280556aa9"
+      "sha256": "063b488a0646ac7dd04b7c260b97eaeca9534db87d23e1c126597c0ab0b3c61c"
     },
     {
       "path": "tests/prism-replay.test.js",
@@ -3221,5 +3221,5 @@
       "sha256": "02263c2d4bf1a1913a673466554c19593b5a6c39b22a2da32ce4375675868347"
     }
   ],
-  "sourceDigest": "sha256:6db33466ecb20b1303e4022fd3289ecca405c17f26a300fc7df3b0c21b87b3cd"
+  "sourceDigest": "sha256:333359b0f7faf53bf98e9514fb122a0e72cd30d6f422afa062f6c208f83cca62"
 }

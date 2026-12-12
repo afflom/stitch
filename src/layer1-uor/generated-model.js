@@ -29058,6 +29058,53 @@ const definitions = {
       ]
     }
   },
+  "Stitch.PrismId.actionAtHead": {
+    "module": "Stitch.PrismId",
+    "name": "actionAtHead",
+    "params": [
+      {
+        "name": "audienceMatches",
+        "type": {
+          "kind": "Bool"
+        }
+      },
+      {
+        "name": "namesHead",
+        "type": {
+          "kind": "Bool"
+        }
+      },
+      {
+        "name": "headIsLog",
+        "type": {
+          "kind": "Bool"
+        }
+      }
+    ],
+    "result": {
+      "kind": "Bool"
+    },
+    "body": {
+      "k": "binary",
+      "op": "&&",
+      "left": {
+        "k": "var",
+        "name": "audienceMatches"
+      },
+      "right": {
+        "k": "binary",
+        "op": "&&",
+        "left": {
+          "k": "var",
+          "name": "namesHead"
+        },
+        "right": {
+          "k": "var",
+          "name": "headIsLog"
+        }
+      }
+    }
+  },
   "Stitch.PrismId.hostAdmitsDevice": {
     "module": "Stitch.PrismId",
     "name": "hostAdmitsDevice",
@@ -44217,12 +44264,12 @@ const types = {
     ]
   }
 };
-export const modelSourceDigest = "sha256:dacda9c2e6b72b7cc18680dd0c6d2ffab070775d95e901a4b899e153faee5dd9";
+export const modelSourceDigest = "sha256:e65b86efb37504aabe8a15e0c4254f051b5065833cfdc9288edb1e6731dc8d74";
 export const modelExecutionDigest = "sha256:d79f1371e5ea16d16d5b9f56fbcce57cb8044df145dae91a63b9a4cbcb5c50de";
 export const MODEL_SOURCE = Object.freeze({
   "schema": "stitch/source-bindings/1",
   "verification": "source-derived, not kernel-checked",
-  "sourceDigest": "sha256:dacda9c2e6b72b7cc18680dd0c6d2ffab070775d95e901a4b899e153faee5dd9",
+  "sourceDigest": "sha256:e65b86efb37504aabe8a15e0c4254f051b5065833cfdc9288edb1e6731dc8d74",
   "executionDigest": "sha256:d79f1371e5ea16d16d5b9f56fbcce57cb8044df145dae91a63b9a4cbcb5c50de",
   "executionIdentity": {
     "adapterSources": [
@@ -47948,7 +47995,7 @@ export const MODEL_SOURCE = Object.freeze({
     },
     {
       "path": "app/src/Stitch/PrismId.lex.tex",
-      "sha256": "1d3d73a831097b3cc6897b94e191d38b52902496b18951e2c188055e0897f935"
+      "sha256": "77ff5f9c2766a3289221805733a82b64cb529565d98e83f55166ce7c7147abe3"
     },
     {
       "path": "app/src/Stitch/Recovery.lex.tex",
@@ -48246,7 +48293,7 @@ export const MODEL_SOURCE = Object.freeze({
     },
     {
       "path": "app/src/Stitch/PrismId.lex.tex",
-      "sha256": "1d3d73a831097b3cc6897b94e191d38b52902496b18951e2c188055e0897f935"
+      "sha256": "77ff5f9c2766a3289221805733a82b64cb529565d98e83f55166ce7c7147abe3"
     },
     {
       "path": "app/src/Stitch/Recovery.lex.tex",
@@ -49733,6 +49780,30 @@ export const MODEL_SOURCE = Object.freeze({
       "status": "source-obligation-not-kernel-checked"
     },
     {
+      "id": "Stitch.PrismId.actionAtHeadAccepted",
+      "proof": "decide",
+      "source": "app/src/Stitch/PrismId.lex.tex",
+      "status": "source-obligation-not-kernel-checked"
+    },
+    {
+      "id": "Stitch.PrismId.actionAtHeadOtherAudienceRefused",
+      "proof": "decide",
+      "source": "app/src/Stitch/PrismId.lex.tex",
+      "status": "source-obligation-not-kernel-checked"
+    },
+    {
+      "id": "Stitch.PrismId.actionNamingAnotherHeadRefused",
+      "proof": "decide",
+      "source": "app/src/Stitch/PrismId.lex.tex",
+      "status": "source-obligation-not-kernel-checked"
+    },
+    {
+      "id": "Stitch.PrismId.actionAtHeadOtherRecordsRefused",
+      "proof": "decide",
+      "source": "app/src/Stitch/PrismId.lex.tex",
+      "status": "source-obligation-not-kernel-checked"
+    },
+    {
       "id": "Stitch.Recovery.rollbackProgressRefused",
       "proof": "linear_arithmetic",
       "source": "app/src/Stitch/Recovery.lex.tex",
@@ -50391,6 +50462,7 @@ export const MODEL_SOURCE = Object.freeze({
     "Stitch.Pointer.restoreAllowed",
     "Stitch.Pointer.successorAllowed",
     "Stitch.PrismId.actionAllowed",
+    "Stitch.PrismId.actionAtHead",
     "Stitch.PrismId.actionFresh",
     "Stitch.PrismId.actionGate",
     "Stitch.PrismId.attestationBinds",

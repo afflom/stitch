@@ -1427,10 +1427,10 @@ async function recoverPersonas(custodian, recovery, device, secret, hostLogs) {
  * assertion approves exactly this action. Script in the origin cannot make
  * one without the person's gesture and verification.
  */
-export async function signAction(session, action, payload, { now, audience, presence }) {
+export async function signAction(session, action, payload, { now, audience, presence, log }) {
   if (typeof action !== 'string' || !action) refuse('action', 'action must be a name');
   if (typeof audience !== 'string' || !audience) refuse('action', 'action must name its audience');
-  const envelope = await signRecord(session.device, { kind: KIND.action, prism: session.prism, action, audience, payload, at: now, nonce: toBase64Url(random(16)) });
+  const envelope = await signRecord(session.device, { kind: KIND.action, prism: session.prism, action, audience, payload, at: now, nonce: toBase64Url(random(16)), ...(log === undefined ? {} : { log }) });
   if (typeof presence === 'function') {
     if (!session.device.record.presence) refuse('presence', 'this device has no passkey bound to it');
     const assertion = await presence(await presenceChallenge(envelope.body));
@@ -1509,9 +1509,15 @@ async function presenceEvidence(record, body, presence) {
  * exactly this action (Stitch.PrismId.presenceSatisfied). `requirePostQuantum`
  * refuses an action whose ML-DSA signature this host cannot check. `bus`
  * makes the host also merge what the prism's public topic retains (heardLog),
- * so it hears revocations the signing device does not present.
+ * so it hears revocations the signing device does not present. `head` checks
+ * an action long after it was made: the action must name `head` as its `log`
+ * (signAction's `log` option, the logRoot its device held), `log` must be
+ * exactly the records of that root, and the signer must be active there
+ * (Stitch.PrismId.actionAtHead). Later revocations do not undo it, and a
+ * device revoked later can still name an older head: the head proves standing
+ * in that state, not signing time.
  */
-export async function verifyAction(prism, log, envelope, { audience, now, window = 60000, seen = new Set(), requirePresence = false, requirePostQuantum = false, bus }) {
+export async function verifyAction(prism, log, envelope, { audience, now, window = 60000, seen = new Set(), requirePresence = false, requirePostQuantum = false, bus, head }) {
   if (bus) log = await heardLog(prism, log, bus);
   const body = envelope?.body;
   if (body?.kind !== KIND.action || body.prism !== prism || !Number.isSafeInteger(body.at) || body.at < 0 || typeof body.nonce !== 'string')
@@ -1521,8 +1527,9 @@ export async function verifyAction(prism, log, envelope, { audience, now, window
   if (!state.devices[id] && !state.revoked.includes(id)) return { allowed: false, reason: 'unknown device' };
   if (!state.devices[id] || !await signatureValid(envelope, state.devices[id], { requirePostQuantum })) return { allowed: false, reason: 'signature or revocation' };
   const replayKey = `${id} ${body.nonce}`;
-  if (!model['Stitch.PrismId.actionFresh'](body.audience === audience, !seen.has(replayKey), body.at, now, window))
-    return { allowed: false, reason: 'audience, replay or time window' };
+  // At a named head the log, not the clock, fixes when the signer had standing, so no window or replay set applies.
+  if (head === undefined ? !model['Stitch.PrismId.actionFresh'](body.audience === audience, !seen.has(replayKey), body.at, now, window)
+    : !model['Stitch.PrismId.actionAtHead'](body.audience === audience, body.log === head, head === await logRoot(log))) return { allowed: false, reason: 'audience, replay or time window' };
   const required = requirePresence === true || (Array.isArray(requirePresence) && requirePresence.includes(body.action));
   const evidence = required ? await presenceEvidence(state.devices[id], body, envelope.presence) : {};
   if (!model['Stitch.PrismId.presenceSatisfied'](required, evidence.userPresent === true, evidence.userVerified === true,
