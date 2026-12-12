@@ -184,6 +184,21 @@ merges what that topic retains (`heardLog`) before deciding, so a stolen
 device that never syncs is refused once any other device has published its
 removal. Only signed records count, so anything else on the topic is ignored.
 
+## Actions checked later, at the head they name
+
+An action that must stay checkable after the window, such as a receipt, names
+the head its device held: `signAction(..., { log: await logRoot(session.log) })`
+puts that root in the signed body. Any time later a host calls
+`verifyAction(prism, records, action, { audience, head })` with exactly the
+records of that root. It is allowed when the audience matches, the action
+names `head`, the records are that head, the signer is an active device there
+and in scope (`Stitch.PrismId.actionAtHead`, then `Stitch.PrismId.actionAllowed`).
+No clock or replay set applies: the log fixes when the signer had standing.
+A later revocation does not undo such an action, and a device revoked later
+can still sign one naming an older head, so the check proves standing in that
+state, not signing time. Bind it to an outside clock, such as the other
+party's countersignature, where signing time matters.
+
 ## Actions the person approves
 
 A host can require the person's approval for chosen actions:

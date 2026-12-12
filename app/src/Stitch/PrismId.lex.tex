@@ -87,6 +87,13 @@ definition{
 }
 
 definition{
+  name: actionAtHead,
+  parameters: [audienceMatches : Bool, namesHead : Bool, headIsLog : Bool],
+  result: Bool,
+  body: (audienceMatches && (namesHead && headIsLog))
+}
+
+definition{
   name: hostAdmitsDevice,
   parameters: [requiresHardwareKey : Bool, attestedHardwareKey : Bool],
   result: Bool,
@@ -422,6 +429,34 @@ theorem{
   name: forgedApprovalRefused,
   parameters: [],
   statement: (forall (userPresent : Bool), (forall (userVerified : Bool), (forall (challengeMatches : Bool), ((presenceSatisfied true userPresent userVerified challengeMatches false) = false)))),
+  proof: decide{}
+}
+
+theorem{
+  name: actionAtHeadAccepted,
+  parameters: [],
+  statement: ((actionAtHead true true true) = true),
+  proof: decide{}
+}
+
+theorem{
+  name: actionAtHeadOtherAudienceRefused,
+  parameters: [],
+  statement: (forall (namesHead : Bool), (forall (headIsLog : Bool), ((actionAtHead false namesHead headIsLog) = false))),
+  proof: decide{}
+}
+
+theorem{
+  name: actionNamingAnotherHeadRefused,
+  parameters: [],
+  statement: (forall (audienceMatches : Bool), (forall (headIsLog : Bool), ((actionAtHead audienceMatches false headIsLog) = false))),
+  proof: decide{}
+}
+
+theorem{
+  name: actionAtHeadOtherRecordsRefused,
+  parameters: [],
+  statement: (forall (audienceMatches : Bool), (forall (namesHead : Bool), ((actionAtHead audienceMatches namesHead false) = false))),
   proof: decide{}
 }
 \end{semanticmodule}

@@ -253,6 +253,31 @@ test('a revoked device can no longer act for the prism at a host', async () => {
   assert.equal((await verifyAction(session.prism, origin.log, tampered, AT)).allowed, false);
 });
 
+test('an action names the head its device held and is checked there long after the window', async () => {
+  const session = await createPrism();
+  const { origin, joined } = await link(session);
+  const head = await logRoot(origin.log);
+  const receipt = await signAction(joined, 'receipt/1', { amount: 5 }, { now: NOW, audience: HOST, log: head });
+  const later = { audience: HOST, now: NOW + 90 * 86400000 };
+  assert.equal((await verifyAction(session.prism, origin.log, receipt, later)).allowed, false);
+  assert.equal((await verifyAction(session.prism, origin.log, receipt, { ...later, head })).allowed, true);
+  const grown = (await link(origin)).origin.log;
+  assert.equal((await verifyAction(session.prism, grown, receipt, { ...later, head })).allowed, false, 'records that are not the head, signer still active');
+  assert.equal((await verifyAction(session.prism, grown, receipt, { ...later, head: await logRoot(grown) })).allowed, false, 'the action names another head, signer still active');
+  const revoked = await revokeDevice(origin, joined.device.id);
+  assert.equal((await verifyAction(session.prism, origin.log, receipt, { ...later, head })).allowed, true, 'a later revocation does not undo it');
+  assert.equal((await verifyAction(session.prism, revoked.log, receipt, { ...later, head })).allowed, false, 'records that are not the head');
+  const current = await logRoot(revoked.log);
+  assert.equal((await verifyAction(session.prism, revoked.log, receipt, { ...later, head: current })).allowed, false, 'the action names another head');
+  const afterRevocation = await signAction(joined, 'receipt/1', { amount: 5 }, { now: NOW, audience: HOST, log: current });
+  assert.equal((await verifyAction(session.prism, revoked.log, afterRevocation, { ...later, head: current })).allowed, false, 'not active at the head it names');
+  const backdated = await signAction(joined, 'receipt/1', { amount: 9 }, { now: NOW, audience: HOST, log: head });
+  assert.equal((await verifyAction(session.prism, origin.log, backdated, { ...later, head })).allowed, true, 'the stated limit: standing, not signing time');
+  assert.equal((await verifyAction(session.prism, origin.log, receipt, { ...later, audience: 'https://elsewhere', head })).allowed, false);
+  const moved = { ...receipt, body: { ...receipt.body, log: current } };
+  assert.equal((await verifyAction(session.prism, revoked.log, moved, { ...later, head: current })).allowed, false, 'the head is signed');
+});
+
 test('a host refuses an action replayed, sent to another host, or outside its time window', async () => {
   const session = await createPrism();
   const seen = new Set();
